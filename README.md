@@ -50,3 +50,7 @@ After editing the source, rebuild the single file with Node (no npm packages nee
 ```
 node tools/bundle.mjs
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
