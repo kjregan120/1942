@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coral Squadron</title>
+<meta name="claude:search" content="Coral Squadron is an arcade vertical-scrolling shoot-'em-up where you fly a propeller fighter over a bright turquoise sea dotted with islands. You take off from an aircraft carrier, shoot down enemy formations, gunboats and heavy bombers, collect power-ups, roll to dodge, beat a giant bomber boss and land back on the carrier. It plays with keyboard, mouse, gamepad or touch, full screen on desktop and phones.">
+<meta name="theme-color" content="#0ea8d6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="cab">
+
+  <div id="wrap" class="wrap">
+    <div id="screen" class="screen">
+      <canvas id="cv" aria-label="Game screen"></canvas>
+
+      <div class="hud top">
+        <div class="sc"><small>Score</small><b id="score">0</b> <i id="mult"></i></div>
+        <div class="sc hi"><small>Best</small><b id="hi">0</b></div>
+        <div id="lives" class="lives" aria-label="Lives"></div>
+      </div>
+      <div id="bossbar" class="bossbar"><i></i></div>
+      <div class="hud bottom">
+        <span class="chip"><em class="dot bomb"></em><b id="bombs">2</b>&nbsp;bombs</span>
+        <span class="chip"><em class="dot roll"></em><b id="rolls">3</b>&nbsp;rolls</span>
+      </div>
+
+      <div class="corner">
+        <button id="btnFull" class="ib" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="grow"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g><g class="shrink"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></g></svg>
+        </button>
+        <button id="btnMute" class="ib" aria-label="Sound on or off" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnPause" class="ib" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <button id="btnBomb" class="tbtn" aria-label="Bomb">Bomb<b>2</b></button>
+      <button id="btnRoll" class="tbtn" aria-label="Roll">Roll<b>3</b></button>
+
+      <div id="banner" class="banner" aria-live="polite"><b></b><span></span></div>
+
+      <section id="ovTitle" class="ov show title">
+        <div class="tl">
+          <h1 class="hero">Coral<br>Squadron</h1>
+          <p class="sub">Launch from the carrier, break up the enemy squadrons, and bring your plane home.</p>
+          <div class="acts">
+            <button id="btnStart" class="btn big">Take off</button>
+            <button id="btnStartFull" class="btn alt">Full screen</button>
+          </div>
+          <p class="best">Best score <b id="titleHi">0</b></p>
+        </div>
+        <div class="info">
+          <div class="panel t-key">
+            <h2>Controls</h2>
+            <dl class="keys">
+              <dt><kbd>Arrows</kbd> <span>or</span> <kbd>WASD</kbd></dt><dd>Fly</dd>
+              <dt><kbd>Space</kbd> <span>or</span> <kbd>Z</kbd></dt><dd>Fire</dd>
+              <dt><kbd>Shift</kbd> <span>or</span> <kbd>X</kbd></dt><dd>Roll</dd>
+              <dt><kbd>C</kbd></dt><dd>Bomb</dd>
+              <dt><kbd>P</kbd> <kbd>M</kbd> <kbd>F</kbd></dt><dd>Pause, sound, full screen</dd>
+            </dl>
+            <p class="note">Or hold the mouse button and drag. Gamepads work too.</p>
+          </div>
+          <div class="panel t-touch">
+            <h2>Controls</h2>
+            <p class="note">Drag anywhere to fly. Your guns fire on their own. Tap Roll to dodge and Bomb to clear the sky.</p>
+          </div>
+          <div class="panel">
+            <h2>Power-ups</h2>
+            <ul class="pups">
+              <li><b class="pu p">P</b>Stronger guns</li>
+              <li><b class="pu w">W</b>Two wingmen</li>
+              <li><b class="pu s">S</b>Shield</li>
+              <li><b class="pu b">B</b>Extra bomb</li>
+            </ul>
+            <p class="note">Shoot down a whole gold squadron to make one drop.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ovPause" class="ov">
+        <div class="card">
+          <h2>Paused</h2>
+          <button id="btnResume" class="btn">Resume</button>
+          <button id="btnQuit" class="btn alt">Quit to title</button>
+        </div>
+      </section>
+
+      <section id="ovTally" class="ov">
+        <div class="card">
+          <h2 id="tallyTitle">Stage clear</h2>
+          <dl id="tallyRows" class="rows"></dl>
+          <button id="btnNext" class="btn">Next stage</button>
+        </div>
+      </section>
+
+      <section id="ovOver" class="ov">
+        <div class="card">
+          <h2>Game over</h2>
+          <dl id="overRows" class="rows"></dl>
+          <p id="newHi" class="newhi">New best score</p>
+          <button id="btnRetry" class="btn">Fly again</button>
+          <button id="btnMenu" class="btn alt">Title</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
